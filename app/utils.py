@@ -51,16 +51,3 @@ def normalize_url(url: str) -> str:
 
 def host_of(url: str) -> str:
     return urlsplit(url).netloc.lower()
-
-
-def unique_path(directory: Path, filename: str) -> Path:
-    """Never overwrite an existing file silently: append -2, -3, ... instead."""
-    candidate = directory / filename
-    if not candidate.exists():
-        return candidate
-    stem, suffix = Path(filename).stem, Path(filename).suffix
-    for index in range(2, 10_000):
-        candidate = directory / f"{stem}-{index}{suffix}"
-        if not candidate.exists():
-            return candidate
-    raise RuntimeError("Could not find a free filename")

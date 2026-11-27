@@ -109,7 +109,7 @@ def crawl(
                 continue
 
             pages_visited += 1
-            soup = BeautifulSoup(response.text, "lxml")
+            soup = BeautifulSoup(response.text, "html.parser")
 
             for tag, attribute in _PAGE_ATTRIBUTES:
                 for element in soup.find_all(tag):

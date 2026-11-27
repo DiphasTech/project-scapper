@@ -13,7 +13,6 @@ from .utils import (
     filename_from_url,
     host_of,
     safe_filename,
-    unique_path,
 )
 
 
@@ -66,7 +65,7 @@ def download_file(
             pass
 
         name = safe_filename(filename or disposition_name or filename_from_url(url))
-        final = destination / name if overwrite else unique_path(destination, name)
+        final = destination / name
         if final.exists() and not overwrite:
             return {"status": "skipped", "path": str(final), "bytes": 0}
 

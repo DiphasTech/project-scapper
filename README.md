@@ -35,6 +35,14 @@ Open <http://127.0.0.1:8000>.
 
 Files land in `downloads/` (created automatically).
 
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests spin up a local HTTP server, so they need no external network.
+
 ## Configuration
 
 Environment variables:
