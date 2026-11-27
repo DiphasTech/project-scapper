@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Scrapper</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> Project Scrapper <small>v{{ version }}</small></div>
+    <div class="muted">A general-purpose crawler and downloader</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>New job</h1>
+      <form id="job-form">
+        <label class="wide">
+          Starting URL
+          <input id="url" name="url" type="url" required placeholder="https://example.org/collection">
+        </label>
+
+        <div class="grid">
+          <label>Depth<input id="max_depth" type="number" min="0" max="6" value="1"></label>
+          <label>Max pages<input id="max_pages" type="number" min="1" max="1000" value="40"></label>
+          <label>Delay (s)<input id="rate_limit" type="number" min="0" max="30" step="0.1" value="0.5"></label>
+        </div>
+
+        <label class="wide">
+          File extensions to collect (comma separated)
+          <input id="extensions" type="text" value="{{ default_extensions }}">
+        </label>
+
+        <div class="checks">
+          <label><input id="same_domain" type="checkbox" checked> Stay on the same domain</label>
+          <label><input id="respect_robots" type="checkbox" checked> Respect robots.txt</label>
+          <label><input id="dry_run" type="checkbox"> Preview only (do not download)</label>
+          <label><input id="overwrite" type="checkbox"> Overwrite existing files</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Start job</button>
+          <span id="form-msg" class="muted"></span>
+        </div>
+      </form>
+
+      <p class="notice">
+        Use this only on sites you own or have permission to scrape, and on
+        content you are allowed to download. Crawling is rate-limited and
+        robots.txt-aware by default.
+      </p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Jobs</h2>
+        <button type="button" class="ghost" id="refresh-jobs">Refresh</button>
+      </div>
+      <div id="jobs"><p class="empty">No jobs yet. Start one above.</p></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Downloaded files</h2>
+        <button type="button" class="ghost" id="refresh-files">Refresh</button>
+      </div>
+      <div id="files"><p class="empty">Nothing downloaded yet.</p></div>
+      <p class="muted">Files are saved to <code>{{ download_dir }}</code></p>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
